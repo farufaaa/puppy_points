@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
+  <title>Counter App</title>
+  <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: var(--tg-theme-bg-color, #ffffff);
+      color: var(--tg-theme-text-color, #000000);
+      user-select: none;
+    }
+    #count {
+      font-size: 5rem;
+      font-weight: bold;
+      margin-bottom: 24px;
+    }
+    button {
+      font-size: 1.5rem;
+      padding: 16px 48px;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      background-color: var(--tg-theme-button-color, #3390ec);
+      color: var(--tg-theme-button-text-color, #ffffff);
+      transition: transform 0.08s ease;
+    }
+    button:active {
+      transform: scale(0.95);
+    }
+    .reset {
+      margin-top: 16px;
+      font-size: 0.9rem;
+      padding: 8px 16px;
+      background: transparent;
+      color: var(--tg-theme-hint-color, #888888);
+    }
+  </style>
+</head>
+<body>
+  <div id="count">0</div>
+  <button id="inc-btn">+1</button>
+  <button id="reset-btn" class="reset">Reset</button>
+
+  <script>
+    const tg = window.Telegram?.WebApp;
+    const countEl = document.getElementById("count");
+    const incBtn = document.getElementById("inc-btn");
+    const resetBtn = document.getElementById("reset-btn");
+
+    let count = 0;
+
+    if (tg) {
+      tg.ready();
+      tg.expand();
+    }
+
+    const canUseCloud = tg && tg.CloudStorage && tg.isVersionAtLeast("6.9");
+
+    function render() {
+      countEl.textContent = count;
+    }
+
+    function saveCount(val) {
+      if (canUseCloud) {
+        tg.CloudStorage.setItem("counter_value", String(val));
+      } else {
+        try { localStorage.setItem("counter_value", String(val)); } catch (e) {}
+      }
+    }
+
+    function loadCount() {
+      if (canUseCloud) {
+        tg.CloudStorage.getItem("counter_value", (err, val) => {
+          if (!err && val) {
+            count = parseInt(val, 10) || 0;
+            render();
+          }
+        });
+      } else {
+        try {
+          const saved = localStorage.getItem("counter_value");
+          if (saved) count = parseInt(saved, 10) || 0;
+        } catch (e) {}
+        render();
+      }
+    }
+
+    incBtn.addEventListener("click", () => {
+      count += 1;
+      render();
+      saveCount(count);
+      if (tg?.HapticFeedback) {
+        tg.HapticFeedback.impactOccurred("light");
+      }
+    });
+
+    resetBtn.addEventListener("click", () => {
+      count = 0;
+      render();
+      saveCount(count);
+    });
+
+    loadCount();
+  </script>
+</body>
+</html>
