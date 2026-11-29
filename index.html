@@ -115,27 +115,43 @@
       puppypoints.textContent = count;
     }
 
-    function saveCount(val) 
+    async function saveCount(val) 
     {
-      if (canUseCloud) 
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/puppypoints?puppypoints=not.is.null`, 
       {
-        tg.CloudStorage.setItem("counter_value", String(val));
-      } 
-      else 
-      {
-        try { localStorage.setItem("counter_value", String(val)); } catch (e) {}
-      }
+        method: "PATCH",
+        headers: 
+        {
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+        "Content-Type": "application/json",
+        Prefer: "return=representation"
+        },
+        body: JSON.stringify(
+          {
+          puppypoints: val
+          })
+        });
+
+      const data = await res.json();
+      console.log("Updated:", res.status, data);
     }
 
-    async function loadCount() {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/puppypoints?select=puppypoints&limit=1`, {
-        headers: {
+    async function loadCount() 
+    {
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/puppypoints?select=puppypoints&limit=1`, 
+      {
+        headers: 
+        {
         apikey: SUPABASE_KEY,
         Authorization: `Bearer ${SUPABASE_KEY}`
+        }
       }
-    });
+      );
+      
       const data = await res.json();
-      if (data.length > 0) {
+      if (data.length > 0) 
+      {
         count = data[0].puppypoints;
         console.log(data[0])
         render();
