@@ -6,6 +6,14 @@
   <title>Puppy points!!</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
+    @keyframes scrollBg {
+    from {
+      background-position: 0 0;
+    }
+    to {
+      background-position: 120px -120px; /* Matches background-size for a seamless loop */
+    }
+    }
     body {
       margin: 0;
       height: 100vh;
@@ -24,8 +32,9 @@
       z-index: -1;
       background-image: url("https://github.com/farufaaa/puppy_points/blob/main/paw.png?raw=true");
       background-repeat: round;
-      transform: rotate(3deg);
+      transform: rotate(30deg);
       background-color: var(--tg-theme-bg-color, #ffffff);
+      animation: scrollBg 10s linear infinite;
     }
     #puppycount {
       font-size: 5rem;
