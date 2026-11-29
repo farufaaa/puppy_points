@@ -120,9 +120,12 @@
     <button id="minus10-btn">-10</button>
   </div>
 
+  <script src="config.js"></script>
   <script>
-    const SUPABASE_URL = "https://nutgtazelvhqkanapyyw.supabase.co";
-    const SUPABASE_KEY = "sb_publishable_okWTv0akZ5Gv1lsc-0wAPw_2d6Oe7Z3";
+    const SUPABASE_URL = window.CONFIG?.SUPABASE_URL;
+    const SUPABASE_KEY = window.CONFIG?.SUPABASE_KEY;
+
+    const BOT_TOKEN = window.CONFIG?.BOT_TOKEN;
 
     const tg = window.Telegram?.WebApp;
     const gp = document.getElementById("goodpuppy")
@@ -147,6 +150,18 @@
     function render() 
     {
       puppypoints.textContent = count;
+    }
+
+    async function sendMessage(val)
+    {
+      await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+      chat_id: tg.initDataUnsafe.user.id, // From tg.initDataUnsafe.user.id (or a group chat ID)
+      text: `New score: ${count}!`
+  })
+});
     }
 
     async function saveCount(val) 
@@ -199,6 +214,7 @@
       {
         tg.HapticFeedback.impactOccurred("light");
       }
+      
     }
 
     //all the buttons actions
