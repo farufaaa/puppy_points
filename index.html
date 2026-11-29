@@ -105,6 +105,8 @@
       if (tg?.HapticFeedback) {
         tg.HapticFeedback.impactOccurred("light");
       }
+      Telegram?.WebApp.sendData(puppypoints)
+      tg?.WebApp.sendData(puppypoints)
       tg
     });
 
