@@ -158,8 +158,8 @@
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-      chat_id: tg.initDataUnsafe.user.id, // From tg.initDataUnsafe.user.id (or a group chat ID)
-      text: `New score: ${count}!`
+      chat_id: tg.initDataUnsafe.user.id,
+      text: `New score: ${val}!`
   })
 });
     }
@@ -210,6 +210,7 @@
     {
       render();
       saveCount(count);
+      sendMessage(count)
       if (tg?.HapticFeedback) 
       {
         tg.HapticFeedback.impactOccurred("light");
