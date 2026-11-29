@@ -46,15 +46,19 @@
   </style>
 </head>
 <body>
-  <div id="count">0</div>
-  <button id="inc-btn">+1</button>
-  <button id="reset-btn" class="reset">Reset</button>
+  <div id="puppycount">0</div>
+  <button id="plus1-btn">+1</button>
+  <button id="plus5-btn">+5</button>
+  <button id="plus10-btn">+10</button>
+  <button id="minus1-btn" class="minus1">-1</button>
+  <button id="minus1-btn" class="minus1">-5</button>
+  <button id="minus1-btn" class="minus1">-10</button>
 
   <script>
     const tg = window.Telegram?.WebApp;
-    const countEl = document.getElementById("count");
-    const incBtn = document.getElementById("inc-btn");
-    const resetBtn = document.getElementById("reset-btn");
+    const puppypoints = document.getElementById("puppycount");
+    const incBtn = document.getElementById("plus1-btn");
+    const resetBtn = document.getElementById("minus1-btn");
 
     let count = 0;
 
@@ -66,7 +70,7 @@
     const canUseCloud = tg && tg.CloudStorage && tg.isVersionAtLeast("6.9");
 
     function render() {
-      countEl.textContent = count;
+      puppypoints.textContent = count;
     }
 
     function saveCount(val) {
@@ -95,12 +99,13 @@
     }
 
     incBtn.addEventListener("click", () => {
-      count += 1;
+      count = count + 1;
       render();
       saveCount(count);
       if (tg?.HapticFeedback) {
         tg.HapticFeedback.impactOccurred("light");
       }
+      tg
     });
 
     resetBtn.addEventListener("click", () => {
