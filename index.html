@@ -11,11 +11,26 @@
       background-position: 0 0;
     }
     to {
-      background-position: 120px -120px; /* Matches background-size for a seamless loop */
+      background-position: 120px -120px;
     }
+  }
+    @keyframes popAndFade {
+      0%   { opacity: 0; transform: scale(0.5); }
+      20%  { opacity: 1; transform: scale(1.1); }
+      100% { opacity: 0; transform: scale(1); }
     }
 
-        body {
+    #goodpuppy{
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #goodpuppy.animate {
+      animation: popAndFade 0.6s ease-out;
+    }
+
+
+    body {
       margin: 0;
       height: 100vh;
       display: flex;
@@ -33,7 +48,7 @@
       z-index: -1;
       background-image: url("https://github.com/farufaaa/puppy_points/blob/main/img/paw.png?raw=true");
       background-repeat: round;
-      transform: rotate(30deg);
+      transform: rotate(35deg);
       background-color: #ffffff;
       animation: scrollBg 10s linear infinite;
     }
@@ -50,6 +65,14 @@
       background-color: #dc76b5;
       color: var(--tg-theme-button-text-color, #ffffff);
       margin-bottom: 24px;
+    }
+    #img {
+      pointer-events: none;
+      opacity: 1;
+    }
+    #img.hidden {
+      pointer-events: none;
+      opacity: 0;
     }
     button {
       font-size: 1.5rem;
@@ -70,6 +93,10 @@
     button:active {
       box-shadow: inset 0 3px 8px #000000;
     }
+    .img-row {
+      display: flex ;
+      position: absolute;
+    }
     .btn-row {
       display: grid;
       gap: 12px;
@@ -77,6 +104,12 @@
   </style>
 </head>
 <body>
+  <!--
+  <div class="img-row"> 
+    <img id ="goodpuppy" src="https://github.com/farufaaa/puppy_points/blob/main/img/+1GP.webp?raw=true" style="width:128px;height:128px">
+    <img id ="badpuppy" src="https://github.com/farufaaa/puppy_points/blob/main/img/-1GP.webp?raw=true" style="width:128px;height:128px"> 
+  </div>
+  -->
   <div id="puppycount">0</div>
   <div class="btn-row">
     <button id="plus10-btn">+10</button>
@@ -92,6 +125,8 @@
     const SUPABASE_KEY = "sb_publishable_okWTv0akZ5Gv1lsc-0wAPw_2d6Oe7Z3";
 
     const tg = window.Telegram?.WebApp;
+    const gp = document.getElementById("goodpuppy")
+    const bp = document.getElementById("badpuppy")
     const puppypoints = document.getElementById("puppycount");
     const plus1Btn = document.getElementById("plus1-btn");
     const plus5Btn = document.getElementById("plus5-btn");
@@ -99,7 +134,6 @@
     const minus1Btn = document.getElementById("minus1-btn");
     const minus5Btn = document.getElementById("minus5-btn");
     const minus10Btn = document.getElementById("minus10-btn");
-
 
     let count = 0;
 
@@ -134,7 +168,6 @@
         });
 
       const data = await res.json();
-      console.log("Updated:", res.status, data);
     }
 
     async function loadCount() 
@@ -173,6 +206,21 @@
     {
       count = count + 1;
       buttonClicked()
+      console.log("clicked!");
+      gp.classList.remove("animate");
+      void gp.offsetWidth;
+      gp.classList.add("animate");
+
+      //const new_gp_img = document.createElement("new_gp_img")
+      //new_gp_img.src = "https://github.com/farufaaa/puppy_points/blob/main/img/+1GP.webp?raw=true";
+      //new_gp_img.className =".img-row"
+      //new_gp_img.style.left = `${e.clientX}px`;
+      //new_gp_img.style.top = `${e.clientY}px`;
+      //document.body.appendChild(new_gp_img);
+      //gp.classList.remove("animate");
+      //void gp.offsetWidth;
+      //gp.classList.add("animate");
+      //new_gp_img.addEventListener("animationend", () => new_gp_img.remove());
     });
 
     plus5Btn.addEventListener("click", () => 
