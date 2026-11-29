@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
-  <title>Counter App</title>
+  <title>Puppy points!!</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <style>
     body {
@@ -14,51 +14,79 @@
       align-items: center;
       justify-content: center;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: var(--tg-theme-bg-color, #ffffff);
       color: var(--tg-theme-text-color, #000000);
       user-select: none;
     }
-    #count {
+    body::before {
+      content: "";
+      position: fixed;
+      inset: -50%;
+      z-index: -1;
+      background-image: url("../paw.png");
+      background-repeat: round;
+      transform: rotate(3deg);
+      background-color: var(--tg-theme-bg-color, #ffffff);
+    }
+    #puppycount {
       font-size: 5rem;
-      font-weight: bold;
+      text-align: center;
+      min-width: 5ch;
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+      padding: 16px 48px;
+      border: double;
+      border-width: 10px;
+      border-color: #ffffff;
+      border-radius: 104px;
+      background-color: var(--tg-theme-button-color, #dc76b5);
+      color: var(--tg-theme-button-text-color, #ffffff);
       margin-bottom: 24px;
     }
     button {
       font-size: 1.5rem;
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
       padding: 16px 48px;
-      border: none;
+      border: solid;
+      border-width: 3px;
+      border-color: #ffffff;
       border-radius: 14px;
       cursor: pointer;
-      background-color: var(--tg-theme-button-color, #3390ec);
+      background-color: var(--tg-theme-button-color, #e99463);
+      background-image: linear-gradient(#d363e9, #e99463);
+      background-attachment: fixed;
       color: var(--tg-theme-button-text-color, #ffffff);
-      transition: transform 0.08s ease;
+      box-shadow: 0 0px 0px #ffffff;
+      transition: box-shadow 0.2s ease;
     }
     button:active {
-      transform: scale(0.95);
+      box-shadow: inset 0 3px 8px #000000;
     }
-    .reset {
-      margin-top: 16px;
-      font-size: 0.9rem;
-      padding: 8px 16px;
-      background: transparent;
-      color: var(--tg-theme-hint-color, #888888);
+    .btn-row {
+      display: grid;
+      gap: 12px;
     }
   </style>
 </head>
 <body>
   <div id="puppycount">0</div>
-  <button id="plus1-btn">+1</button>
-  <button id="plus5-btn">+5</button>
-  <button id="plus10-btn">+10</button>
-  <button id="minus1-btn" class="minus1">-1</button>
-  <button id="minus1-btn" class="minus1">-5</button>
-  <button id="minus1-btn" class="minus1">-10</button>
+  <div class="btn-row">
+    <button id="plus10-btn">+10</button>
+    <button id="plus5-btn">+5</button>
+    <button id="plus1-btn">+1</button>
+    <button id="minus1-btn">-1</button>
+    <button id="minus5-btn">-5</button>
+    <button id="minus10-btn">-10</button>
+  </div>
 
   <script>
     const tg = window.Telegram?.WebApp;
     const puppypoints = document.getElementById("puppycount");
-    const incBtn = document.getElementById("plus1-btn");
-    const resetBtn = document.getElementById("minus1-btn");
+    const plus1Btn = document.getElementById("plus1-btn");
+    const plus5Btn = document.getElementById("plus5-btn");
+    const plus10Btn = document.getElementById("plus10-btn");
+    const minus1Btn = document.getElementById("minus1-btn");
+    const minus5Btn = document.getElementById("minus5-btn");
+    const minus10Btn = document.getElementById("minus10-btn");
+
 
     let count = 0;
 
@@ -69,28 +97,39 @@
 
     const canUseCloud = tg && tg.CloudStorage && tg.isVersionAtLeast("6.9");
 
-    function render() {
+    function render() 
+    {
       puppypoints.textContent = count;
     }
 
-    function saveCount(val) {
-      if (canUseCloud) {
+    function saveCount(val) 
+    {
+      if (canUseCloud) 
+      {
         tg.CloudStorage.setItem("counter_value", String(val));
-      } else {
+      } 
+      else 
+      {
         try { localStorage.setItem("counter_value", String(val)); } catch (e) {}
       }
     }
 
-    function loadCount() {
-      if (canUseCloud) {
+    function loadCount() 
+    {
+      if (canUseCloud) 
+      {
         tg.CloudStorage.getItem("counter_value", (err, val) => {
-          if (!err && val) {
+          if (!err && val) 
+          {
             count = parseInt(val, 10) || 0;
             render();
           }
         });
-      } else {
-        try {
+      } 
+      else 
+      {
+        try 
+        {
           const saved = localStorage.getItem("counter_value");
           if (saved) count = parseInt(saved, 10) || 0;
         } catch (e) {}
@@ -98,24 +137,54 @@
       }
     }
 
-    incBtn.addEventListener("click", () => {
-      count = count + 1;
+    function buttonClicked()
+    {
       render();
       saveCount(count);
-      if (tg?.HapticFeedback) {
+      if (tg?.HapticFeedback) 
+      {
         tg.HapticFeedback.impactOccurred("light");
       }
-      Telegram?.WebApp.sendData(puppypoints)
-      tg?.WebApp.sendData(puppypoints)
-      tg
+    }
+
+    //all the buttons actions
+    plus1Btn.addEventListener("click", () => 
+    {
+      count = count + 1;
+      buttonClicked()
     });
 
-    resetBtn.addEventListener("click", () => {
-      count = 0;
-      render();
-      saveCount(count);
+    plus5Btn.addEventListener("click", () => 
+    {
+      count = count + 5;
+      buttonClicked()
     });
 
+    plus10Btn.addEventListener("click", () => 
+    {
+      count = count + 10;
+      buttonClicked()
+    });
+
+    minus1Btn.addEventListener("click", () => 
+    {
+      count = count - 1;
+      buttonClicked()
+    });
+
+    minus5Btn.addEventListener("click", () => 
+    {
+      count = count - 5;
+      buttonClicked()
+    });
+
+    minus10Btn.addEventListener("click", () => 
+    {
+      count = count - 10;
+      buttonClicked()
+    });
+
+    //shows result
     loadCount();
   </script>
 </body>
