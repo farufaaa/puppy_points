@@ -44,7 +44,7 @@
     body::before {
       content: "";
       position: fixed;
-      inset: -70%;
+      inset: -100vh;
       z-index: -1;
       background-image: url("https://github.com/farufaaa/puppy_points/blob/main/img/paw.png?raw=true");
       background-repeat: round;
@@ -84,7 +84,7 @@
       border-radius: 14px;
       cursor: pointer;
       background-color: var(--tg-theme-button-color, #e99463);
-      background-image: linear-gradient(#d363e9, #e99463);
+      background-image: linear-gradient(#dc76b5 30%, #63e9c8);
       background-attachment: fixed;
       color: var(--tg-theme-button-text-color, #ffffff);
       box-shadow: 0 0px 0px #ffffff;
@@ -163,7 +163,13 @@
   })
 });
     }
-
+    function autoRefresh() 
+      {
+          loadCount()
+          render();
+      }
+      setInterval('autoRefresh()', 10000);
+    
     async function saveCount(val) 
     {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/puppypoints?puppypoints=not.is.null`, 
