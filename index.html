@@ -8,10 +8,10 @@
   <style>
     @keyframes scrollBg {
     from {
-      background-position: 0 0;
+       transform: rotate(35deg) translate(0, 0);
     }
     to {
-      background-position: 120px -120px;
+      transform: rotate(35deg) translate(120px, -120px);
     }
   }
     @keyframes popAndFade {
@@ -48,9 +48,9 @@
       z-index: -1;
       background-image: url("https://github.com/farufaaa/puppy_points/blob/main/img/paw.png?raw=true");
       background-repeat: round;
-      transform: rotate(35deg);
       background-color: #ffffff;
-      
+      animation: scrollBg 10s linear infinite;
+      will-change: transform;
     }
     #puppycount {
       font-size: 5rem;
