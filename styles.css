@@ -23,8 +23,7 @@
       animation: popAndFade 0.6s ease-out;
     }
 
-
-    body {
+    #kittybody {
       margin: 0;
       height: 100vh;
       display: flex;
@@ -35,12 +34,35 @@
       color: var(--tg-theme-text-color, #000000);
       user-select: none;
     }
-    body::before {
+    #kittybody::before {
       content: "";
       position: fixed;
       inset: -100vh;
       z-index: -1;
-      background-image: url("https://github.com/farufaaa/puppy_points/blob/main/img/paw.png?raw=true");
+      background-image: url("https://github.com/farufaaa/puppy_points/blob/main/img/kitty/paw.png?raw=true");
+      background-repeat: round;
+      background-color: #ffffff;
+      animation: scrollBg 10s linear infinite;
+      will-change: transform;
+    }
+
+    #puppybody {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      color: var(--tg-theme-text-color, #000000);
+      user-select: none;
+    }
+    #puppybody::before {
+      content: "";
+      position: fixed;
+      inset: -100vh;
+      z-index: -1;
+      background-image: url("https://github.com/farufaaa/puppy_points/blob/main/img/puppy/paw.png?raw=true");
       background-repeat: round;
       background-color: #ffffff;
       animation: scrollBg 10s linear infinite;

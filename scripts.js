@@ -13,12 +13,15 @@
     const minus1Btn = document.getElementById("minus1-btn");
     const minus5Btn = document.getElementById("minus5-btn");
     const minus10Btn = document.getElementById("minus10-btn");
+    const kittypage = "kittypoints.html"
+    const puppypage = "puppypoints.html"
 
     let count = 0;
 
     if (tg) {
       tg.ready();
       tg.expand();
+      changePage(kittypage) 
     }
 
     const canUseCloud = tg && tg.CloudStorage && tg.isVersionAtLeast("6.9");
@@ -39,6 +42,11 @@
   })
 });
     }
+    function changePage(val) 
+    {
+      window.location.href = val;
+    }
+
     function autoRefresh() 
       {
           loadCount()
