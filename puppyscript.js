@@ -1,9 +1,4 @@
-    const SUPABASE_URL = "https://nutgtazelvhqkanapyyw.supabase.co"
-    const SUPABASE_KEY = "sb_publishable_okWTv0akZ5Gv1lsc-0wAPw_2d6Oe7Z3";
 
-    const BOT_TOKEN = window.CONFIG?.BOT_TOKEN;
-
-    const tg = window.Telegram?.WebApp;
     const gp = document.getElementById("goodpuppy")
     const bp = document.getElementById("badpuppy")
     const puppypoints = document.getElementById("puppycount");
@@ -17,35 +12,16 @@
     const puppypage = "puppypoints.html"
 
     let count = 0;
+    let test = 1;
 
-    if (tg) {
-      tg.ready();
-      tg.expand();
-      changePage(kittypage) 
-    }
-
-    const canUseCloud = tg && tg.CloudStorage && tg.isVersionAtLeast("6.9");
-
-    function render() 
+    if (test === 1)
     {
-      puppypoints.textContent = count;
+      changePage(kittypage)
+      test = 0
     }
 
-    async function sendMessage(val)
-    {
-      await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-      chat_id: tg.initDataUnsafe.user.id,
-      text: `New score: ${val}!`
-  })
-});
-    }
-    function changePage(val) 
-    {
-      window.location.href = val;
-    }
+
+
 
     function autoRefresh() 
       {
