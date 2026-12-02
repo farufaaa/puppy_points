@@ -1,7 +1,6 @@
-const tg = window.Telegram?.WebApp;
+let test = 1;
 
-
-if (tg) {
-  tg.ready();
-  tg.expand();
+if (test === 1) {
+    changePage(kittypage)
+    test = 0
 }

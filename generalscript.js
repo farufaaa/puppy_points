@@ -76,3 +76,14 @@
         render();
       }
 }
+function buttonClicked()
+    {
+      render();
+      saveCount(count);
+      //sendMessage(count)
+      if (tg?.HapticFeedback) 
+      {
+        tg.HapticFeedback.impactOccurred("light");
+      }
+      
+    }

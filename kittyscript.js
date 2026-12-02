@@ -1,9 +1,3 @@
-    const SUPABASE_URL = "https://nutgtazelvhqkanapyyw.supabase.co"
-    const SUPABASE_KEY = "sb_publishable_okWTv0akZ5Gv1lsc-0wAPw_2d6Oe7Z3";
-
-    const BOT_TOKEN = window.CONFIG?.BOT_TOKEN;
-
-    const tg = window.Telegram?.WebApp;
     const gp = document.getElementById("goodpuppy")
     const bp = document.getElementById("badpuppy")
     const puppypoints = document.getElementById("puppycount");
@@ -17,83 +11,11 @@
     const puppypage = "puppypoints.html"
 
     let count = 0;
-    let test = 1;
 
-    if (test === 1)
-    {
-      changePage(kittypage)
-      test = 0
-    }
-
-    if (tg) {
-      tg.ready();
-      tg.expand();
-    }
-
-    const canUseCloud = tg && tg.CloudStorage && tg.isVersionAtLeast("6.9");
-
-    function render() 
-    {
-      puppypoints.textContent = count;
-    }
-
-    async function sendMessage(val)
-    {
-      await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-      chat_id: tg.initDataUnsafe.user.id,
-      text: `New score: ${val}!`
-  })
-});
-    }
-    function changePage(val) 
-    {
-      window.location.href = val;
-    }
-
-    function autoRefresh() 
-      {
-          loadCount()
-          render();
-      }
-      setInterval('autoRefresh()', 10000);
-    
-
-
-    function buttonClicked()
-    {
-      render();
-      saveCount(count);
-      //sendMessage(count)
-      if (tg?.HapticFeedback) 
-      {
-        tg.HapticFeedback.impactOccurred("light");
-      }
-      
-    }
-
-    //all the buttons actions
     plus1Btn.addEventListener("click", () => 
     {
       count = count + 1;
       buttonClicked()
-      console.log("clicked!");
-      gp.classList.remove("animate");
-      void gp.offsetWidth;
-      gp.classList.add("animate");
-
-      //const new_gp_img = document.createElement("new_gp_img")
-      //new_gp_img.src = "https://github.com/farufaaa/puppy_points/blob/main/img/+1GP.webp?raw=true";
-      //new_gp_img.className =".img-row"
-      //new_gp_img.style.left = `${e.clientX}px`;
-      //new_gp_img.style.top = `${e.clientY}px`;
-      //document.body.appendChild(new_gp_img);
-      //gp.classList.remove("animate");
-      //void gp.offsetWidth;
-      //gp.classList.add("animate");
-      //new_gp_img.addEventListener("animationend", () => new_gp_img.remove());
     });
 
     plus5Btn.addEventListener("click", () => 
