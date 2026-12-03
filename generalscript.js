@@ -6,6 +6,9 @@
 
     const tg = window.Telegram?.WebApp;
 
+    const kittypage = "kittypoints.html"
+    const puppypage = "puppypoints.html"
+
     if (tg) {
       tg.ready();
       tg.expand();
@@ -30,14 +33,15 @@
   })
 });
     }
+
     function changePage(val) 
     {
       window.location.href = val;
     }
     
-    async function saveCount(val) 
+    async function saveCount(val, targetValue) 
     {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/puppypoints?puppypoints=not.is.null`, 
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/puppypoints?${targetValue}=not.is.null`, 
       {
         method: "PATCH",
         headers: 
@@ -49,16 +53,16 @@
         },
         body: JSON.stringify(
           {
-          puppypoints: val
+          [targetValue]: val
           })
         });
 
       const data = await res.json();
     }
 
-    async function loadCount() 
+    async function loadCount(targetValue, currentElement) 
     {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/puppypoints?select=puppypoints&limit=1`, 
+      const res = await fetch(`${SUPABASE_URL}/rest/v1/puppypoints?select=${targetValue}&limit=1`, 
       {
         headers: 
         {
@@ -69,17 +73,18 @@
       );
       
       const data = await res.json();
+      console.log(data);
       if (data.length > 0) 
       {
-        count = data[0].puppypoints;
-        console.log(data[0])
-        render();
+        count = data[0][targetValue];
+        render(currentElement);
       }
 }
-function buttonClicked()
+
+function buttonClicked(targetValue, currentElement)
     {
-      render();
-      saveCount(count);
+      saveCount(count, targetValue);
+      render(currentElement);
       //sendMessage(count)
       if (tg?.HapticFeedback) 
       {

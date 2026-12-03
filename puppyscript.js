@@ -12,23 +12,6 @@
     const puppypage = "puppypoints.html"
 
     let count = 0;
-    let test = 1;
-
-    if (test === 1)
-    {
-      changePage(kittypage)
-      test = 0
-    }
-
-
-
-
-    function autoRefresh() 
-      {
-          loadCount()
-          render();
-      }
-      setInterval('autoRefresh()', 10000);
     
     async function saveCount(val) 
     {

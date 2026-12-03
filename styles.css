@@ -1,6 +1,6 @@
     
     
-    @keyframes scrollBg {
+    @keyframes puppyscrollBg {
     from {
        transform: rotate(35deg) translate(0, 0);
     }
@@ -8,6 +8,16 @@
       transform: rotate(35deg) translate(120px, -120px);
     }
   }
+
+  @keyframes kittyscrollBg {
+    from {
+       transform: rotate(-35deg) translate(0, 0);
+    }
+    to {
+      transform: rotate(-35deg) translate(-120px, -120px);
+    }
+  } 
+
     @keyframes popAndFade {
       0%   { opacity: 0; transform: scale(0.5); }
       20%  { opacity: 1; transform: scale(1.1); }
@@ -42,7 +52,7 @@
       background-image: url("https://github.com/farufaaa/puppy_points/blob/main/img/kitty/paw.png?raw=true");
       background-repeat: round;
       background-color: #ffffff;
-      animation: scrollBg 10s linear infinite;
+      animation: kittyscrollBg 10s linear infinite;
       will-change: transform;
     }
 
@@ -65,7 +75,7 @@
       background-image: url("https://github.com/farufaaa/puppy_points/blob/main/img/puppy/paw.png?raw=true");
       background-repeat: round;
       background-color: #ffffff;
-      animation: scrollBg 10s linear infinite;
+      animation: puppyscrollBg 10s linear infinite;
       will-change: transform;
     }
     #puppycount {
@@ -82,6 +92,22 @@
       color: var(--tg-theme-button-text-color, #ffffff);
       margin-bottom: 24px;
     }
+
+    #kittycount {
+      font-size: 5rem;
+      text-align: center;
+      min-width: 5ch;
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+      padding: 16px 48px;
+      border: double;
+      border-width: 10px;
+      border-color: #ffffff;
+      border-radius: 104px;
+      background-color: #76dc7e;
+      color: var(--tg-theme-button-text-color, #ffffff);
+      margin-bottom: 24px;
+    }
+
     #img {
       pointer-events: none;
       opacity: 1;
