@@ -116,7 +116,7 @@
       pointer-events: none;
       opacity: 0;
     }
-    button {
+    .puppybutton {
       font-size: 1.5rem;
       font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
       padding: 16px 48px;
@@ -132,7 +132,26 @@
       box-shadow: 0 0px 0px #ffffff;
       transition: box-shadow 0.2s ease;
     }
-    button:active {
+    .puppybutton:active {
+      box-shadow: inset 0 3px 8px #000000;
+    }
+    .kittybutton {
+      font-size: 1.5rem;
+      font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+      padding: 16px 48px;
+      border: solid;
+      border-width: 3px;
+      border-color: #ffffff;
+      border-radius: 14px;
+      cursor: pointer;
+      background-color: var(--tg-theme-button-color, #e99463);
+      background-image: linear-gradient(#76dc7e 30%, #e9e763);
+      background-attachment: fixed;
+      color: var(--tg-theme-button-text-color, #ffffff);
+      box-shadow: 0 0px 0px #ffffff;
+      transition: box-shadow 0.2s ease;
+    }
+    .kittybutton:active {
       box-shadow: inset 0 3px 8px #000000;
     }
     .img-row {

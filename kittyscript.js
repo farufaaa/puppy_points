@@ -1,12 +1,12 @@
     const gp = document.getElementById("goodpuppy")
     const bp = document.getElementById("badpuppy")
     const kittypoints = document.getElementById("kittycount");
-    const plus1Btn = document.getElementById("plus1-btn");
-    const plus5Btn = document.getElementById("plus5-btn");
-    const plus10Btn = document.getElementById("plus10-btn");
-    const minus1Btn = document.getElementById("minus1-btn");
-    const minus5Btn = document.getElementById("minus5-btn");
-    const minus10Btn = document.getElementById("minus10-btn");
+    const kittyplus1Btn = document.getElementById("kittyplus1-btn");
+    const kittyplus5Btn = document.getElementById("kittyplus5-btn");
+    const kittyplus10Btn = document.getElementById("kittyplus10-btn");
+    const kittyminus1Btn = document.getElementById("kittyminus1-btn");
+    const kittyminus5Btn = document.getElementById("kittyminus5-btn");
+    const kittyminus10Btn = document.getElementById("kittyminus10-btn");
 
     let count = 0;
 
@@ -17,37 +17,37 @@
       }
       setInterval('autoRefresh()', 10000);
 
-    plus1Btn.addEventListener("click", () => 
+    kittyplus1Btn.addEventListener("click", () => 
     {
       count = count + 1;
       buttonClicked("kittypoints", kittypoints)
     });
 
-    plus5Btn.addEventListener("click", () => 
+    kittyplus5Btn.addEventListener("click", () => 
     {
       count = count + 5;
       buttonClicked("kittypoints", kittypoints)
     });
 
-    plus10Btn.addEventListener("click", () => 
+    kittyplus10Btn.addEventListener("click", () => 
     {
       count = count + 10;
       buttonClicked("kittypoints", kittypoints)
     });
 
-    minus1Btn.addEventListener("click", () => 
+    kittyminus1Btn.addEventListener("click", () => 
     {
       count = count - 1;
       buttonClicked("kittypoints", kittypoints)
     });
 
-    minus5Btn.addEventListener("click", () => 
+    kittyminus5Btn.addEventListener("click", () => 
     {
       count = count - 5;
       buttonClicked("kittypoints", kittypoints)
     });
 
-    minus10Btn.addEventListener("click", () => 
+    kittyminus10Btn.addEventListener("click", () => 
     {
       count = count - 10;
       buttonClicked("kittypoints", kittypoints)

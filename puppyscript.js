@@ -1,114 +1,58 @@
-
     const gp = document.getElementById("goodpuppy")
     const bp = document.getElementById("badpuppy")
     const puppypoints = document.getElementById("puppycount");
-    const plus1Btn = document.getElementById("plus1-btn");
-    const plus5Btn = document.getElementById("plus5-btn");
-    const plus10Btn = document.getElementById("plus10-btn");
-    const minus1Btn = document.getElementById("minus1-btn");
-    const minus5Btn = document.getElementById("minus5-btn");
-    const minus10Btn = document.getElementById("minus10-btn");
-    const kittypage = "kittypoints.html"
-    const puppypage = "puppypoints.html"
+    const puppyplus1Btn = document.getElementById("puppyplus1-btn");
+    const puppyplus5Btn = document.getElementById("puppyplus5-btn");
+    const puppyplus10Btn = document.getElementById("puppyplus10-btn");
+    const puppyminus1Btn = document.getElementById("puppyminus1-btn");
+    const puppyminus5Btn = document.getElementById("puppyminus5-btn");
+    const puppyminus10Btn = document.getElementById("puppyminus10-btn");
 
     let count = 0;
-    
-    async function saveCount(val) 
-    {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/puppypoints?puppypoints=not.is.null`, 
-      {
-        method: "PATCH",
-        headers: 
-        {
-        apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${SUPABASE_KEY}`,
-        "Content-Type": "application/json",
-        Prefer: "return=representation"
-        },
-        body: JSON.stringify(
-          {
-          puppypoints: val
-          })
-        });
 
-      const data = await res.json();
-    }
-
-    async function loadCount() 
-    {
-      const res = await fetch(`${SUPABASE_URL}/rest/v1/puppypoints?select=puppypoints&limit=1`, 
+     function autoRefresh() 
       {
-        headers: 
-        {
-        apikey: SUPABASE_KEY,
-        Authorization: `Bearer ${SUPABASE_KEY}`
-        }
+          loadCount("puppypoints", puppypoints)
+          //render();
       }
-      );
-      
-      const data = await res.json();
-      if (data.length > 0) 
-      {
-        count = data[0].puppypoints;
-        console.log(data[0])
-        render();
-      }
-}
+      setInterval('autoRefresh()', 10000);
 
-    
-
-    //all the buttons actions
-    plus1Btn.addEventListener("click", () => 
+    puppyplus1Btn.addEventListener("click", () => 
     {
       count = count + 1;
-      buttonClicked()
-      console.log("clicked!");
-      gp.classList.remove("animate");
-      void gp.offsetWidth;
-      gp.classList.add("animate");
-
-      //const new_gp_img = document.createElement("new_gp_img")
-      //new_gp_img.src = "https://github.com/farufaaa/puppy_points/blob/main/img/+1GP.webp?raw=true";
-      //new_gp_img.className =".img-row"
-      //new_gp_img.style.left = `${e.clientX}px`;
-      //new_gp_img.style.top = `${e.clientY}px`;
-      //document.body.appendChild(new_gp_img);
-      //gp.classList.remove("animate");
-      //void gp.offsetWidth;
-      //gp.classList.add("animate");
-      //new_gp_img.addEventListener("animationend", () => new_gp_img.remove());
+      buttonClicked("puppypoints", puppypoints)
     });
 
-    plus5Btn.addEventListener("click", () => 
+    puppyplus5Btn.addEventListener("click", () => 
     {
       count = count + 5;
-      buttonClicked()
+      buttonClicked("puppypoints", puppypoints)
     });
 
-    plus10Btn.addEventListener("click", () => 
+    puppyplus10Btn.addEventListener("click", () => 
     {
       count = count + 10;
-      buttonClicked()
+      buttonClicked("puppypoints", puppypoints)
     });
 
-    minus1Btn.addEventListener("click", () => 
+    puppyminus1Btn.addEventListener("click", () => 
     {
       count = count - 1;
-      buttonClicked()
+      buttonClicked("puppypoints", puppypoints)
     });
 
-    minus5Btn.addEventListener("click", () => 
+    puppyminus5Btn.addEventListener("click", () => 
     {
       count = count - 5;
-      buttonClicked()
+      buttonClicked("puppypoints", puppypoints)
     });
 
-    minus10Btn.addEventListener("click", () => 
+    puppyminus10Btn.addEventListener("click", () => 
     {
       count = count - 10;
-      buttonClicked()
+      buttonClicked("puppypoints", puppypoints)
     });
 
     //shows result
-    loadCount();
-    render()
+    loadCount("puppypoints", puppypoints);
+    render(puppypoints);
