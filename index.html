@@ -5,6 +5,20 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
   <title>Puppy points!!</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
+  <script> 
+  (() => {
+    const tg = window.Telegram.WebApp;
+    const currentUser = tg.initDataUnsafe?.user;
+    tg.expand();
+  })();
+
+    if (currentUser?.id === 8210774729) 
+      changePage(puppypage)
+    else if (currentUser?.id === 1246279209)
+      changePage(kittypage)
+  checkId();
+
+  </script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
@@ -16,6 +30,5 @@
   </div>
   <script src="config.js"></script>
   <script src="generalscript.js"></script>
-  <script src="indexscript.js"></script>
 </body>
 </html>

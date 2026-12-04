@@ -1,19 +1,7 @@
-const currentUser = tg.initDataUnsafe?.user;
-
 function writeId() 
     {
       useridText.textContent = "Userid: " + currentUser?.id;
     }
-
-function checkId()
-    {
-      if (currentUser?.id === 8210774729) 
-        changePage(puppypage)
-      else if (currentUser?.id === 1246279209)
-        changePage(kittypage)
-    }
-
-checkId();
     
 tokitty.addEventListener("click", () => 
     {
