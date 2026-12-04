@@ -13,6 +13,8 @@ function checkId()
         changePage(kittypage)
     }
 
+checkId();
+    
 tokitty.addEventListener("click", () => 
     {
       changePage(puppypage)
@@ -22,5 +24,4 @@ topuppy.addEventListener("click", () =>
       changePage(kittypage)
     });
 
-    checkId();
-    writeId();
+writeId();
