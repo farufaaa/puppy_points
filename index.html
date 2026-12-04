@@ -10,7 +10,6 @@
     (() => {
     const tg = window.Telegram.WebApp;
     tempcurrentUser = tg.initDataUnsafe?.user;
-    })();
 
     function changePage(val) 
     {
@@ -21,6 +20,8 @@
       changePage(puppypage)
     else if (tempcurrentUser?.id === 1246279209)
       changePage(kittypage)
+      tg.ready();
+    })();
 
   </script>
   <link rel="stylesheet" href="styles.css" />
