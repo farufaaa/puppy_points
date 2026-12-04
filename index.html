@@ -6,19 +6,20 @@
   <title>Puppy points!!</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script> 
+    let tempcurrentUser;
+    (() => {
     const tg = window.Telegram.WebApp;
-    const currentUser = tg.initDataUnsafe?.user;
-    tg.expand();
-    tg.ready();
+    tempcurrentUser = tg.initDataUnsafe?.user;
+    })();
 
     function changePage(val) 
     {
       window.location.href = val;
     }
 
-    if (currentUser?.id === 8210774729) 
+    if (tempcurrentUser?.id === 8210774729) 
       changePage(puppypage)
-    else if (currentUser?.id === 1246279209)
+    else if (tempcurrentUser?.id === 1246279209)
       changePage(kittypage)
 
   </script>
@@ -26,7 +27,7 @@
 </head>
 <body>
   <div>What are you?</div>
-  <div id="useridText">Userid: ${currentUser?.id}</div>
+  <div id="useridText">Userid: ${tempcurrentUser?.id}</div>
   <div class="btn-row">
     <button id="tokitty">i'm a kitty</button>
     <button id="topuppy">i'm a puppy</button>

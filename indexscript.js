@@ -1,3 +1,5 @@
+const currentUser = tg.initDataUnsafe?.user;
+
 function writeId() 
     {
       useridText.textContent = "Userid: " + currentUser?.id;
