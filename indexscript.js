@@ -22,4 +22,5 @@ topuppy.addEventListener("click", () =>
       changePage(kittypage)
     });
 
+    checkId();
     writeId();
