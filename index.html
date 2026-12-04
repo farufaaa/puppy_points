@@ -6,11 +6,10 @@
   <title>Puppy points!!</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script> 
-  (() => {
     const tg = window.Telegram.WebApp;
     const currentUser = tg.initDataUnsafe?.user;
     tg.expand();
-  })();
+    tg.ready();
 
     function changePage(val) 
     {
