@@ -33,11 +33,6 @@
   })
 });
     }
-
-    function changePage(val) 
-    {
-      window.location.href = val;
-    }
     
     async function saveCount(val, targetValue) 
     {
