@@ -1,10 +1,17 @@
-let test = 1;
+const currentUser = tg.initDataUnsafe?.user;
 
-if (test === 1) {
-    changePage(kittypage)
-    test = 0
-}
-if (test === 2) {
-    changePage(puppypage)
-    test = 0
-}
+function writeId() 
+    {
+      useridText.textContent = "Userid: " + currentUser?.id;
+    }
+
+tokitty.addEventListener("click", () => 
+    {
+      changePage(kittypage)
+    });
+topuppy.addEventListener("click", () => 
+    {
+      changePage(puppypage)
+    });
+
+    writeId();
