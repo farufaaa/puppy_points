@@ -1,0 +1,118 @@
+       #img {
+           pointer-events: none;
+           opacity: 1;
+       }
+
+       #img.hidden {
+           pointer-events: none;
+           opacity: 0;
+       }
+
+       .img-row {
+           display: flex;
+           position: absolute;
+       }
+
+       .btn-row {
+           display: grid;
+           gap: 12px;
+       }
+
+       @keyframes puppyscrollBg {
+           from {
+               transform: rotate(35deg) translate(0, 0);
+           }
+
+           to {
+               transform: rotate(35deg) translate(120px, -120px);
+           }
+       }
+
+
+       @keyframes popAndFade {
+           0% {
+               opacity: 0;
+               transform: scale(0.5);
+           }
+
+           20% {
+               opacity: 1;
+               transform: scale(1.1);
+           }
+
+           100% {
+               opacity: 0;
+               transform: scale(1);
+           }
+       }
+
+       #goodpuppy {
+           opacity: 0;
+           pointer-events: none;
+       }
+
+       #goodpuppy.animate {
+           animation: popAndFade 0.6s ease-out;
+       }
+
+
+
+       #puppybody {
+           margin: 0;
+           height: 100vh;
+           display: flex;
+           flex-direction: column;
+           align-items: center;
+           justify-content: center;
+           font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+           color: var(--tg-theme-text-color, #000000);
+           user-select: none;
+       }
+
+       #puppybody::before {
+           content: "";
+           position: fixed;
+           inset: -100vh;
+           z-index: -1;
+           background-image: url("https://github.com/farufaaa/puppy_points/blob/main/img/puppy/paw.png?raw=true");
+           background-repeat: round;
+           background-color: #ffffff;
+           animation: puppyscrollBg 10s linear infinite;
+           will-change: transform;
+       }
+
+       #puppycount {
+           font-size: 5rem;
+           text-align: center;
+           min-width: 5ch;
+           font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+           padding: 16px 48px;
+           border: double;
+           border-width: 10px;
+           border-color: #ffffff;
+           border-radius: 104px;
+           background-color: #dc76b5;
+           color: var(--tg-theme-button-text-color, #ffffff);
+           margin-bottom: 24px;
+       }
+
+       .puppybutton {
+           font-size: 1.5rem;
+           font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+           padding: 16px 48px;
+           border: solid;
+           border-width: 3px;
+           border-color: #ffffff;
+           border-radius: 14px;
+           cursor: pointer;
+           background-color: var(--tg-theme-button-color, #e99463);
+           background-image: linear-gradient(#dc76b5 30%, #63e9c8);
+           background-attachment: fixed;
+           color: var(--tg-theme-button-text-color, #ffffff);
+           box-shadow: 0 0px 0px #ffffff;
+           transition: box-shadow 0.2s ease;
+       }
+
+       .puppybutton:active {
+           box-shadow: inset 0 3px 8px #000000;
+       }

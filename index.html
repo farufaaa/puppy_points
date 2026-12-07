@@ -7,14 +7,15 @@
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
   <script> 
     let tempcurrentUser;
-    (() => {
-    const tg = window.Telegram.WebApp;
-    tempcurrentUser = tg.initDataUnsafe?.user;
-
+    
     function changePage(val) 
     {
       window.location.href = val;
     }
+    
+    (() => {
+    const tg = window.Telegram.WebApp;
+    tempcurrentUser = tg.initDataUnsafe?.user;
 
     if (tempcurrentUser?.id === 8210774729) 
       changePage("puppypoints.html")
@@ -24,9 +25,10 @@
     })();
 
   </script>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="puppy/styles.css" />
 </head>
 <body>
+  <div>Damn, something went wrong!</div>
   <div>What are you?</div>
   <div id="useridText">Userid: ${tempcurrentUser?.id}</div>
   <div class="btn-row">

@@ -6,8 +6,8 @@
 
     const tg = window.Telegram?.WebApp;
 
-    const kittypage = "kittypoints.html"
-    const puppypage = "puppypoints.html"
+    const kittypage = "kitty/kittypoints.html"
+    const puppypage = "puppy/puppypoints.html"
 
     if (tg) {
       tg.ready();
