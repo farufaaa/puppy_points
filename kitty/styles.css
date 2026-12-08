@@ -18,11 +18,20 @@
          gap: 12px;
      }
 
-     body
-     {
-        font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-        text-align: center;
-        font-size: 1.5rem;
+     body {
+         font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+         text-align: center;
+         font-size: 1.5rem;
+     }
+
+     @keyframes puppyscrollBg {
+         from {
+             transform: rotate(35deg) translate(0, 0);
+         }
+
+         to {
+             transform: rotate(35deg) translate(120px, -120px);
+         }
      }
 
      @keyframes kittyscrollBg {
@@ -90,11 +99,15 @@
          margin-bottom: 24px;
      }
 
-     .bigtext
-     {
-        font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
-        text-align: center;
-        color: var(--tg-theme-button-text-color, #ffffff);
+     .bigtext {
+         font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+         text-align: center;
+         align-items: center;
+         justify-content: center;
+         text-decoration: none;
+         font-size: 2.5rem;
+         padding: 10px 10px;
+         color: var(--tg-theme-button-text-color, #ffffff);
      }
 
 
@@ -104,6 +117,7 @@
          left: 0%;
          right: 0%;
          width: 100%;
+         padding-top: 0px;
          border-width: 10px 5px 0 5px;
          max-width: 100%;
          border-style: solid;
@@ -116,16 +130,17 @@
 
      #kittysidebar-toggle {
          background: transparent;
-        border: none;
-        padding: 0;
-        outline: none;
-        cursor: pointer;
+         position: absolute;
+         border: none;
+         padding: 0;
+         outline: none;
+         cursor: pointer;
      }
 
      #kittysidebar-toggle img {
          position: relative;
          top: -50px;
-         right: 90%;
+         right: 150%;
          border: 30px solid #ffffff;
          width: 30%;
          height: 30%;
@@ -136,8 +151,7 @@
          z-index: 990;
      }
 
-     .kittysidebar.closed 
-     {
+     .kittysidebar.closed {
          transform: translateY(100%);
      }
 

@@ -1,6 +1,9 @@
 const gp = document.getElementById("goodpuppy")
 const bp = document.getElementById("badpuppy")
+const puppysidebar = document.getElementById("puppysidebar")
+const puppysidebartoggle = document.getElementById("puppysidebar-toggle")
 const puppypoints = document.getElementById("puppycount");
+const currentkittycount = document.getElementById("currentkittycount");
 const puppyplus1Btn = document.getElementById("puppyplus1-btn");
 const puppyplus5Btn = document.getElementById("puppyplus5-btn");
 const puppyplus10Btn = document.getElementById("puppyplus10-btn");
@@ -45,7 +48,11 @@ puppyminus10Btn.addEventListener("click", () => {
   count = count - 10;
   buttonClicked("puppypoints", puppypoints)
 });
+puppysidebartoggle.addEventListener("click", () => {
+  puppysidebar.classList.toggle("closed");
+});
 
 //shows result
+loadCount("kittypoints", currentkittycount);
 loadCount("puppypoints", puppypoints);
 render(puppypoints);
