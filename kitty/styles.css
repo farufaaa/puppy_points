@@ -85,7 +85,7 @@
          border-width: 10px;
          border-color: #ffffff;
          border-radius: 104px;
-         background-color: #76dc7e;
+         background-color: #dc76b5;
          color: var(--tg-theme-button-text-color, #ffffff);
          margin-bottom: 24px;
      }
@@ -101,44 +101,44 @@
      .kittysidebar {
          position: fixed;
          bottom: 0%;
-         left: 37.5%;
-         width: 50%;
+         left: 0%;
+         right: 0%;
+         width: 100%;
          border-width: 10px 5px 0 5px;
-         max-width: 25%;
+         max-width: 100%;
          border-style: solid;
          border-color: #ffffff;
          border-radius: 14px;
-         background-color: #76dc7e;
-         transition: bottom 0.3s ease;
+         background-color: #dc76b5;
          z-index: 1000;
+         transition: transform 0.3s ease;
      }
 
-     .kittysidebar-toggle {
-         position: absolute;
-         top: -100%;
-         width: 60px;
-         height: 30px;
-         cursor: pointer;
+     #kittysidebar-toggle {
+         background: transparent;
+        border: none;
+        padding: 0;
+        outline: none;
+        cursor: pointer;
      }
 
-     .kittysidebarbutton img {
-         position: fixed;
-         left: 50%;
+     #kittysidebar-toggle img {
+         position: relative;
+         top: -50px;
+         right: 90%;
          border: 30px solid #ffffff;
-         width: 100%;
-         height: 100%;
-         object-fit: contain;
-         display: block;
+         width: 30%;
+         height: 30%;
          border-radius: 50%;
          background-color: #ffffff;
          border: solid 5px #ffffff;
          cursor: pointer;
-         z-index: 999;
+         z-index: 990;
      }
 
      .kittysidebar.closed 
      {
-         bottom: -50%;
+         transform: translateY(100%);
      }
 
      .kittybutton {
@@ -168,8 +168,9 @@
          border-radius: 14px;
          cursor: pointer;
          background-color: var(--tg-theme-button-color, #e99463);
-         background-image: linear-gradient(#76dc7e 80%, #e9e763 120%);
+         background-image: linear-gradient(#dc76b5 80%, #e9e763 120%);
          background-attachment: fixed;
+         overflow: hidden;
          color: var(--tg-theme-button-text-color, #ffffff);
          box-shadow: 0 0px 0px #ffffff;
          transition: box-shadow 0.2s ease;
