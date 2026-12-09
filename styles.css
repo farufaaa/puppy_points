@@ -93,20 +93,21 @@
         will-change: transform;
     }
     
-    #puppybackground::before {
+    .puppybackground::before {
         background-image: url("https://github.com/farufaaa/puppy_points/blob/main/img/puppy/paw.png?raw=true");
         animation: puppyscrollBg 10s linear infinite;
     }
     
-    #kittybackground::before {
+    .kittybackground::before {
         background-image: url("https://github.com/farufaaa/puppy_points/blob/main/img/kitty/paw.png?raw=true");
         animation: kittyscrollBg 10s linear infinite;
     }
     
-    #pointcounter {
+    .pointcounter {
         font-size: 5rem;
         text-align: center;
         min-width: 5ch;
+        max-width: 10%;
         font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
         padding: 16px 48px;
         border: double;
@@ -142,12 +143,11 @@
         border-style: solid;
         border-color: #ffffff;
         border-radius: 14px;
-        background-color: #dc76b5;
         z-index: 1000;
         transition: transform 0.3s ease;
     }
     
-    #sidebar-toggle {
+    .sidebar-toggle {
         background: transparent;
         position: absolute;
         border: none;
@@ -156,7 +156,7 @@
         cursor: pointer;
     }
     
-    #sidebar-toggle img {
+    .sidebar-toggle img {
         position: relative;
         top: -50px;
         right: 150%;
@@ -187,6 +187,10 @@
         box-shadow: 0 0px 0px #ffffff;
         transition: box-shadow 0.2s ease;
     }
+
+    .addbutton:active {
+         box-shadow: inset 0 3px 8px #000000;
+     }
     
     .shopbutton {
         font-size: 1.5rem;
@@ -202,6 +206,11 @@
         box-shadow: 0 0px 0px #ffffff;
         transition: box-shadow 0.2s ease;
     }
+
+    .shopbutton:active {
+         box-shadow: inset 0 3px 8px #000000;
+     }
+
     .puppypointcounter {
         background-color: #dc76b5;
     }
@@ -211,21 +220,25 @@
     }
     
     .puppyshopbutton {
+        background-attachment: fixed;
         background-color: var(--tg-theme-button-color, #e99463);
         background-image: linear-gradient(#dc76b5 80%, #e9e763 120%);
     }
     
     .kittyshopbutton {
+        background-attachment: fixed;
         background-color: var(--tg-theme-button-color, #76dc7e);
         background-image: linear-gradient(#76dc7e 80%, #e9e763 120%);
     }
     
     .puppyaddbutton {
+        background-attachment: fixed;
         background-color: var(--tg-theme-button-color, #e99463);
         background-image: linear-gradient(#dc76b5 30%, #63e9c8);
     }
     
     .kittyaddbutton {
+        background-attachment: fixed;
         background-color: var(--tg-theme-button-color, #e99463);
         background-image: linear-gradient(#76dc7e 30%, #e9e763);
     }

@@ -6,34 +6,34 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no" />
   <title>Puppy points!!</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="../styles.css" />
 </head>
 
-<body id="kittybody">
+<body id="body" class="kittybackground">
   <!--
   <div class="img-row"> 
     <img id ="goodpuppy" src="https://github.com/farufaaa/puppy_points/blob/main/img/+1GP.webp?raw=true" style="width:128px;height:128px">
     <img id ="badpuppy" src="https://github.com/farufaaa/puppy_points/blob/main/img/-1GP.webp?raw=true" style="width:128px;height:128px"> 
   </div>
   -->
-  <div id="kittycount">0</div>
+  <div id="pointcounter1" class="pointcounter kittypointcounter">0</div>
   <div class="btn-row">
-    <button class="kittybutton" id="kittyplus10-btn">+10</button>
-    <button class="kittybutton" id="kittyplus5-btn">+5</button>
-    <button class="kittybutton" id="kittyplus1-btn">+1</button>
-    <button class="kittybutton" id="kittyminus1-btn">-1</button>
-    <button class="kittybutton" id="kittyminus5-btn">-5</button>
-    <button class="kittybutton" id="kittyminus10-btn">-10</button>
+    <button class="addbutton kittyaddbutton" id="kittyplus10-btn">+10</button>
+    <button class="addbutton kittyaddbutton" id="kittyplus5-btn">+5</button>
+    <button class="addbutton kittyaddbutton" id="kittyplus1-btn">+1</button>
+    <button class="addbutton kittyaddbutton" id="kittyminus1-btn">-1</button>
+    <button class="addbutton kittyaddbutton" id="kittyminus5-btn">-5</button>
+    <button class="addbutton kittyaddbutton" id="kittyminus10-btn">-10</button>
   </div>
-  <aside id="kittysidebar" class="kittysidebar">
-    <button id="kittysidebar-toggle"><img src="https://github.com/farufaaa/puppy_points/blob/main/img/puppy/paw.png?raw=true" alt="Toggle Sidebar"></button>
-    <center><div class="bigtext">PUPPY SHOP</div><div id="currentpuppycount">0</div></center>
-    <button class="currentpuppybutton">Shop1</button>
-    <button class="currentpuppybutton">Shop1</button>
-    <button class="currentpuppybutton">Shop1</button>
-    <button class="currentpuppybutton">Shop1</button>
-    <button class="currentpuppybutton">Shop1</button>
-    <button class="currentpuppybutton">Shop1</button>
+  <aside id="sidebar" class="sidebar puppypointcounter">
+    <button id="sidebar-toggle" class="sidebar-toggle"><img src="https://github.com/farufaaa/puppy_points/blob/main/img/puppy/paw.png?raw=true" alt="Toggle Sidebar"></button>
+    <center><div class="bigtext">PUPPY SHOP</div><div id="pointcounter2" class="pointcounter puppypointcounter">0</div></center>
+    <button class="shopbutton puppyshopbutton">Shop1</button>
+    <button class="shopbutton puppyshopbutton">Shop1</button>
+    <button class="shopbutton puppyshopbutton">Shop1</button>
+    <button class="shopbutton puppyshopbutton">Shop1</button>
+    <button class="shopbutton puppyshopbutton">Shop1</button>
+    <button class="shopbutton puppyshopbutton">Shop1</button>
   </aside>
   <script src="../config.js"></script>
   <script src="../generalscript.js"></script>
