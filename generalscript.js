@@ -16,9 +16,9 @@
 
     const canUseCloud = tg && tg.CloudStorage && tg.isVersionAtLeast("6.9");
 
-    function render(currentElement) 
+    function render(val, currentElement) 
     {
-      currentElement.textContent = count;
+      currentElement.textContent = val;
     }
 
 
@@ -55,7 +55,7 @@
       const data = await res.json();
     }
 
-    async function loadCount(targetValue, currentElement) 
+    async function loadCount(targetValue) 
     {
       const res = await fetch(`${SUPABASE_URL}/rest/v1/puppypoints?select=${targetValue}&limit=1`, 
       {
@@ -69,17 +69,21 @@
       
       const data = await res.json();
       console.log(data);
+      let count = 0;
       if (data.length > 0) 
       {
         count = data[0][targetValue];
-        render(currentElement);
+        return count
+      }
+      else
+      {
+        return 0
       }
 }
 
-function buttonClicked(targetValue, currentElement)
+function buttonClicked(val, targetValue)
     {
-      saveCount(count, targetValue);
-      render(currentElement);
+      saveCount(val, targetValue);
       //sendMessage(count)
       if (tg?.HapticFeedback) 
       {

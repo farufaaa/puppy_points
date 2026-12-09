@@ -11,47 +11,51 @@ const kittyminus1Btn = document.getElementById("kittyminus1-btn");
 const kittyminus5Btn = document.getElementById("kittyminus5-btn");
 const kittyminus10Btn = document.getElementById("kittyminus10-btn");
 
-let count = 0;
+let puppycount = 0;
+let kittycount = 0;
 
-function autoRefresh() {
-  loadCount("kittypoints", pointcounter1)
-  loadCount("puppypoints", pointcounter2)
-  //render();
+async function autoRefresh() {
+  kittycount = await loadCount("kittypoints")
+  puppycount = await loadCount("puppypoints")
+  render(kittycount, pointcounter1);
+  render(puppycount, pointcounter2);
 }
 setInterval('autoRefresh()', 10000);
 
-sidebar.addEventListener("click", () => {
-  sidebar.classList.toggle("active");
-});
-
 kittyplus1Btn.addEventListener("click", () => {
-  count = count + 1;
-  buttonClicked("kittypoints", pointcounter1)
+  kittycount = kittycount + 1;
+  buttonClicked(kittycount, "kittypoints")
+  render(kittycount, pointcounter1);
 });
 
 kittyplus5Btn.addEventListener("click", () => {
-  count = count + 5;
-  buttonClicked("kittypoints", pointcounter1)
+  kittycount = kittycount + 5;
+  buttonClicked(kittycount, "kittypoints")
+  render(kittycount, pointcounter1);
 });
 
 kittyplus10Btn.addEventListener("click", () => {
-  count = count + 10;
-  buttonClicked("kittypoints", pointcounter1)
+  kittycount = kittycount + 10;
+  buttonClicked(kittycount, "kittypoints")
+  render(kittycount, pointcounter1);
 });
 
 kittyminus1Btn.addEventListener("click", () => {
-  count = count - 1;
-  buttonClicked("kittypoints", pointcounter1)
+  kittycount = kittycount - 1;
+  buttonClicked(kittycount, "kittypoints")
+  render(kittycount, pointcounter1);
 });
 
 kittyminus5Btn.addEventListener("click", () => {
-  count = count - 5;
-  buttonClicked("kittypoints", pointcounter1)
+  kittycount = kittycount - 5;
+  buttonClicked(kittycount, "kittypoints")
+  render(kittycount, pointcounter1);
 });
 
 kittyminus10Btn.addEventListener("click", () => {
-  count = count - 10;
-  buttonClicked("kittypoints", pointcounter1)
+  kittycount = kittycount - 10;
+  buttonClicked(kittycount, "kittypoints")
+  render(kittycount, pointcounter1);
 });
 
 sidebartoggle.addEventListener("click", () => {
@@ -59,6 +63,3 @@ sidebartoggle.addEventListener("click", () => {
 });
 
 sidebar.classList.toggle("closed");
-loadCount("kittypoints", pointcounter1);
-loadCount("puppypoints", pointcounter2);
-render(pointcounter1);
