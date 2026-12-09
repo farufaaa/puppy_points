@@ -58,7 +58,7 @@ kittysidebartoggle.addEventListener("click", () => {
   kittysidebar.classList.toggle("closed");
 });
 
-//shows result
+kittysidebar.classList.toggle("closed");
 loadCount("kittypoints", kittypoints);
 loadCount("puppypoints", currentpuppypoints)
 render(kittypoints);

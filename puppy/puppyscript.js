@@ -52,7 +52,7 @@ puppysidebartoggle.addEventListener("click", () => {
   puppysidebar.classList.toggle("closed");
 });
 
-//shows result
+puppysidebar.classList.toggle("closed");
 loadCount("kittypoints", currentkittycount);
 loadCount("puppypoints", puppypoints);
 render(puppypoints);
