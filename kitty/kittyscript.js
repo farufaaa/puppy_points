@@ -24,8 +24,10 @@ async function autoRefresh() {
   render(kittycount, pointcounter1);
   render(puppycount, pointcounter2);
 }
-setInterval('autoRefresh()', 10000);
+autoRefresh()
+setInterval(autoRefresh(), 10000);
 
+sidebar.classList.toggle("closed");
 
 shop1.addEventListener("click", () => {
   puppycount = puppycount - 5;
@@ -78,5 +80,3 @@ kittyminus10Btn.addEventListener("click", () => {
 sidebartoggle.addEventListener("click", () => {
   sidebar.classList.toggle("closed");
 });
-
-sidebar.classList.toggle("closed");
