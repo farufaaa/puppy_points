@@ -11,6 +11,10 @@ const kittyminus1Btn = document.getElementById("kittyminus1-btn");
 const kittyminus5Btn = document.getElementById("kittyminus5-btn");
 const kittyminus10Btn = document.getElementById("kittyminus10-btn");
 
+const shop1 = document.getElementById("energydrink");
+const shop2 = document.getElementById("workkitty");
+const shop3 = document.getElementById("-1");
+
 let puppycount = 0;
 let kittycount = 0;
 
@@ -21,6 +25,19 @@ async function autoRefresh() {
   render(puppycount, pointcounter2);
 }
 setInterval('autoRefresh()', 10000);
+
+
+shop1.addEventListener("click", () => {
+  puppycount = puppycount - 5;
+  buttonClicked(puppycount, "puppypoints")
+  render(puppycount, pointcounter2);
+});
+
+shop2.addEventListener("click", () => {
+  puppycount = puppycount - 2;
+  buttonClicked(puppycount, "puppypoints")
+  render(puppycount, pointcounter2);
+});
 
 kittyplus1Btn.addEventListener("click", () => {
   kittycount = kittycount + 1;
